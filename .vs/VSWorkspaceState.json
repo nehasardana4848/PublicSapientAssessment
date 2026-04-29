@@ -1,0 +1,13 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\PharmacyApp",
+    "\\PharmacyApp\\Controllers",
+    "\\PharmacyApp\\Models",
+    "\\PharmacyApp\\Properties",
+    "\\PharmacyApp\\Services",
+    "\\PharmacyApp\\wwwroot"
+  ],
+  "SelectedNode": "\\PharmacyApp\\wwwroot\\index.html",
+  "PreviewInSolutionExplorer": false
+}

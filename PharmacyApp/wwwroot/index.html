@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABC Pharmacy</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: Arial, sans-serif; padding: 20px; background: #f5f5f5; }
+        h1 { text-align: center; margin-bottom: 20px; color: #333; }
+        .tabs { display: flex; gap: 10px; margin-bottom: 20px; }
+        .tabs button { padding: 10px 20px; border: none; background: #ddd; cursor: pointer; border-radius: 5px; font-size: 14px; }
+        .tabs button.active { background: #4CAF50; color: white; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .search-bar { margin-bottom: 15px; }
+        .search-bar input { padding: 8px 15px; width: 300px; border: 1px solid #ccc; border-radius: 4px; }
+        table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #eee; }
+        th { background: #4CAF50; color: white; }
+        .row-red { background-color: #ff4c4c !important; color: #fff; }
+        .row-yellow { background-color: #ffff66 !important; }
+        .row-red.row-yellow { background: linear-gradient(90deg, #ff4c4c 50%, #ffff66 50%) !important; color: #000; }
+        .legend { margin-bottom: 15px; display: flex; gap: 20px; align-items: center; }
+        .legend span { padding: 4px 10px; border-radius: 3px; font-size: 13px; }
+        .legend .red { background-color: #ff4c4c; color: #fff; }
+        .legend .yellow { background-color: #ffff66; }
+        form { background: white; padding: 20px; border-radius: 8px; max-width: 500px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        form label { display: block; margin-top: 10px; font-weight: bold; }
+        form input, form textarea { width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #ccc; border-radius: 4px; }
+        form button { margin-top: 15px; padding: 10px 20px; background: #4CAF50; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        form button:hover { background: #45a049; }
+        .sale-form select { width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #ccc; border-radius: 4px; }
+        .message { padding: 10px; margin-bottom: 10px; border-radius: 4px; display: none; }
+        .message.success { display: block; background: #d4edda; color: #155724; }
+        .message.error { display: block; background: #f8d7da; color: #721c24; }
+    </style>
+</head>
+<body>
+    <h1>ABC Pharmacy - Medicine Management</h1>
+
+    <div class="tabs">
+        <button class="active" onclick="showTab('medicines')">Medicines List</button>
+        <button onclick="showTab('add-medicine')">Add Medicine</button>
+        <button onclick="showTab('sales')">Sales</button>
+    </div>
+
+    <div id="medicines" class="tab-content active">
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Search by medicine name..." oninput="loadMedicines()">
+        </div>
+        <div class="legend">
+            <strong>Legend:</strong>
+            <span class="red">Expiry &lt; 30 days</span>
+            <span class="yellow">Quantity &lt; 10</span>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Full Name</th>
+                    <th>Expiry Date</th>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                    <th>Brand</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="medicineTableBody"></tbody>
+        </table>
+    </div>
+
+    <div id="add-medicine" class="tab-content">
+        <div id="addMessage" class="message"></div>
+        <form id="addMedicineForm" onsubmit="addMedicine(event)">
+            <label>Full Name</label>
+            <input type="text" id="fullName" required>
+            <label>Notes</label>
+            <textarea id="notes" rows="3"></textarea>
+            <label>Expiry Date</label>
+            <input type="date" id="expiryDate" required>
+            <label>Quantity</label>
+            <input type="number" id="quantity" min="0" required>
+            <label>Price</label>
+            <input type="number" id="price" step="0.01" min="0" required>
+            <label>Brand</label>
+            <input type="text" id="brand" required>
+            <button type="submit">Add Medicine</button>
+        </form>
+    </div>
+
+    <div id="sales" class="tab-content">
+        <div id="saleMessage" class="message"></div>
+        <form class="sale-form" onsubmit="recordSale(event)" style="margin-bottom:20px;">
+            <label>Select Medicine</label>
+            <select id="saleMedicine" required></select>
+            <label>Quantity to Sell</label>
+            <input type="number" id="saleQuantity" min="1" required>
+            <button type="submit">Record Sale</button>
+        </form>
+        <h3 style="margin: 15px 0;">Sale Records</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Medicine</th>
+                    <th>Quantity Sold</th>
+                    <th>Total Price</th>
+                    <th>Sale Date</th>
+                </tr>
+            </thead>
+            <tbody id="salesTableBody"></tbody>
+        </table>
+    </div>
+
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            event.target.classList.add('active');
+            if (tabId === 'medicines') loadMedicines();
+            if (tabId === 'sales') { loadSalesDropdown(); loadSales(); }
+        }
+
+        async function loadMedicines() {
+            const search = document.getElementById('searchInput').value;
+            const url = search ? `/api/medicines?search=${encodeURIComponent(search)}` : '/api/medicines';
+            const res = await fetch(url);
+            const medicines = await res.json();
+            const tbody = document.getElementById('medicineTableBody');
+            tbody.innerHTML = '';
+            medicines.forEach(m => {
+                const row = document.createElement('tr');
+                const daysToExpiry = Math.ceil((new Date(m.expiryDate) - new Date()) / (1000 * 60 * 60 * 24));
+                if (daysToExpiry < 30) row.classList.add('row-red');
+                if (m.quantity < 10) row.classList.add('row-yellow');
+                row.innerHTML = `
+                    <td>${m.fullName}</td>
+                    <td>${new Date(m.expiryDate).toLocaleDateString()}</td>
+                    <td>${m.quantity}</td>
+                    <td>$${m.price.toFixed(2)}</td>
+                    <td>${m.brand}</td>
+                    <td><button onclick="sellMedicine(${m.id}, '${m.fullName}')">Sell</button></td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        async function addMedicine(e) {
+            e.preventDefault();
+            const medicine = {
+                fullName: document.getElementById('fullName').value,
+                notes: document.getElementById('notes').value,
+                expiryDate: document.getElementById('expiryDate').value,
+                quantity: parseInt(document.getElementById('quantity').value),
+                price: parseFloat(document.getElementById('price').value),
+                brand: document.getElementById('brand').value
+            };
+            const res = await fetch('/api/medicines', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(medicine)
+            });
+            const msg = document.getElementById('addMessage');
+            if (res.ok) {
+                msg.className = 'message success';
+                msg.textContent = 'Medicine added successfully!';
+                document.getElementById('addMedicineForm').reset();
+            } else {
+                msg.className = 'message error';
+                msg.textContent = 'Failed to add medicine.';
+            }
+        }
+
+        async function loadSalesDropdown() {
+            const res = await fetch('/api/medicines');
+            const medicines = await res.json();
+            const select = document.getElementById('saleMedicine');
+            select.innerHTML = '<option value="">-- Select --</option>';
+            medicines.forEach(m => {
+                select.innerHTML += `<option value="${m.id}">${m.fullName} (Stock: ${m.quantity})</option>`;
+            });
+        }
+
+        async function recordSale(e) {
+            e.preventDefault();
+            const sale = {
+                medicineId: parseInt(document.getElementById('saleMedicine').value),
+                quantitySold: parseInt(document.getElementById('saleQuantity').value)
+            };
+            const res = await fetch('/api/sales', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(sale)
+            });
+            const msg = document.getElementById('saleMessage');
+            if (res.ok) {
+                msg.className = 'message success';
+                msg.textContent = 'Sale recorded successfully!';
+                loadSales();
+                loadSalesDropdown();
+            } else {
+                const error = await res.text();
+                msg.className = 'message error';
+                msg.textContent = error || 'Failed to record sale.';
+            }
+        }
+
+        async function loadSales() {
+            const res = await fetch('/api/sales');
+            const sales = await res.json();
+            const tbody = document.getElementById('salesTableBody');
+            tbody.innerHTML = '';
+            sales.forEach(s => {
+                tbody.innerHTML += `<tr>
+                    <td>${s.medicineName}</td>
+                    <td>${s.quantitySold}</td>
+                    <td>$${s.totalPrice.toFixed(2)}</td>
+                    <td>${new Date(s.saleDate).toLocaleString()}</td>
+                </tr>`;
+            });
+        }
+
+        function sellMedicine(id, name) {
+            showTab('sales');
+            document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tabs button')[2].classList.add('active');
+            loadSalesDropdown().then(() => {
+                document.getElementById('saleMedicine').value = id;
+            });
+        }
+
+        // Initial load
+        loadMedicines();
+    </script>
+</body>
+</html>

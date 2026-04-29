@@ -1,0 +1,47 @@
+[
+  {
+    "Id": 1,
+    "FullName": "Paracetamol 500mg",
+    "Notes": "Used for fever and mild pain relief",
+    "ExpiryDate": "2025-05-15",
+    "Quantity": 150,
+    "Price": 5.99,
+    "Brand": "Cipla"
+  },
+  {
+    "Id": 2,
+    "FullName": "Amoxicillin 250mg",
+    "Notes": "Antibiotic for bacterial infections",
+    "ExpiryDate": "2025-06-20",
+    "Quantity": 8,
+    "Price": 12.50,
+    "Brand": "Sun Pharma"
+  },
+  {
+    "Id": 3,
+    "FullName": "Ibuprofen 400mg",
+    "Notes": "Anti-inflammatory pain relief",
+    "ExpiryDate": "2025-05-01",
+    "Quantity": 200,
+    "Price": 8.75,
+    "Brand": "Dr. Reddy's"
+  },
+  {
+    "Id": 4,
+    "FullName": "Cetirizine 10mg",
+    "Notes": "Antihistamine for allergies",
+    "ExpiryDate": "2026-01-10",
+    "Quantity": 5,
+    "Price": 3.25,
+    "Brand": "Zydus"
+  },
+  {
+    "Id": 5,
+    "FullName": "Metformin 500mg",
+    "Notes": "Used for type 2 diabetes management",
+    "ExpiryDate": "2026-08-30",
+    "Quantity": 300,
+    "Price": 15.00,
+    "Brand": "USV"
+  }
+]

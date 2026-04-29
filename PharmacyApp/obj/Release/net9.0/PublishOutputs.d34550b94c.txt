@@ -1,0 +1,10 @@
+C:\Users\dh217276\AppData\Local\PharmacyApp\appsettings.Development.json
+C:\Users\dh217276\AppData\Local\PharmacyApp\appsettings.json
+C:\Users\dh217276\AppData\Local\PharmacyApp\Data\medicines.json
+C:\Users\dh217276\AppData\Local\PharmacyApp\Data\sales.json
+C:\Users\dh217276\AppData\Local\PharmacyApp\PharmacyApp.dll
+C:\Users\dh217276\AppData\Local\PharmacyApp\PharmacyApp.deps.json
+C:\Users\dh217276\AppData\Local\PharmacyApp\PharmacyApp.runtimeconfig.json
+C:\Users\dh217276\AppData\Local\PharmacyApp\PharmacyApp.pdb
+C:\Users\dh217276\AppData\Local\PharmacyApp\Microsoft.AspNetCore.OpenApi.dll
+C:\Users\dh217276\AppData\Local\PharmacyApp\Microsoft.OpenApi.dll

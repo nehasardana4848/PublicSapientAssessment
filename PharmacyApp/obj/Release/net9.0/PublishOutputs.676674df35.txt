@@ -1,0 +1,10 @@
+C:\Windows\Temp\PharmacyApp\appsettings.Development.json
+C:\Windows\Temp\PharmacyApp\appsettings.json
+C:\Windows\Temp\PharmacyApp\Data\medicines.json
+C:\Windows\Temp\PharmacyApp\Data\sales.json
+C:\Windows\Temp\PharmacyApp\PharmacyApp.dll
+C:\Windows\Temp\PharmacyApp\PharmacyApp.deps.json
+C:\Windows\Temp\PharmacyApp\PharmacyApp.runtimeconfig.json
+C:\Windows\Temp\PharmacyApp\PharmacyApp.pdb
+C:\Windows\Temp\PharmacyApp\Microsoft.AspNetCore.OpenApi.dll
+C:\Windows\Temp\PharmacyApp\Microsoft.OpenApi.dll

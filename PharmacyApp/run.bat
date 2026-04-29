@@ -1,0 +1,6 @@
+@echo off
+echo Publishing PharmacyApp...
+dotnet publish "%~dp0PharmacyApp.csproj" -o "C:\Windows\Temp\PharmacyApp"
+echo.
+echo Starting PharmacyApp on http://localhost:5000 ...
+dotnet "C:\Windows\Temp\PharmacyApp\PharmacyApp.dll" --urls "http://localhost:5000"

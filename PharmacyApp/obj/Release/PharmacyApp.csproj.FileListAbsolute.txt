@@ -1,0 +1,33 @@
+C:\Windows\Temp\PharmacyApp\bin\appsettings.Development.json
+C:\Windows\Temp\PharmacyApp\bin\appsettings.json
+C:\Windows\Temp\PharmacyApp\bin\Data\medicines.json
+C:\Windows\Temp\PharmacyApp\bin\Data\sales.json
+C:\Windows\Temp\PharmacyApp\bin\PharmacyApp.staticwebassets.runtime.json
+C:\Windows\Temp\PharmacyApp\bin\PharmacyApp.staticwebassets.endpoints.json
+C:\Windows\Temp\PharmacyApp\bin\PharmacyApp.deps.json
+C:\Windows\Temp\PharmacyApp\bin\PharmacyApp.runtimeconfig.json
+C:\Windows\Temp\PharmacyApp\bin\PharmacyApp.dll
+C:\Windows\Temp\PharmacyApp\bin\PharmacyApp.pdb
+C:\Users\dh217276\source\repos\Public Sapient Assement\PharmacyApp\obj\Release\PharmacyApp.csproj.AssemblyReference.cache
+C:\Users\dh217276\source\repos\Public Sapient Assement\PharmacyApp\obj\Release\rpswa.dswa.cache.json
+C:\Users\dh217276\source\repos\Public Sapient Assement\PharmacyApp\obj\Release\PharmacyApp.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\dh217276\source\repos\Public Sapient Assement\PharmacyApp\obj\Release\PharmacyApp.AssemblyInfoInputs.cache
+C:\Users\dh217276\source\repos\Public Sapient Assement\PharmacyApp\obj\Release\PharmacyApp.AssemblyInfo.cs
+C:\Users\dh217276\source\repos\Public Sapient Assement\PharmacyApp\obj\Release\PharmacyApp.csproj.CoreCompileInputs.cache
+C:\Users\dh217276\source\repos\Public Sapient Assement\PharmacyApp\obj\Release\PharmacyApp.MvcApplicationPartsAssemblyInfo.cs
+C:\Users\dh217276\source\repos\Public Sapient Assement\PharmacyApp\obj\Release\PharmacyApp.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\dh217276\source\repos\Public Sapient Assement\PharmacyApp\obj\Release\rjimswa.dswa.cache.json
+C:\Users\dh217276\source\repos\Public Sapient Assement\PharmacyApp\obj\Release\rjsmrazor.dswa.cache.json
+C:\Users\dh217276\source\repos\Public Sapient Assement\PharmacyApp\obj\Release\rjsmcshtml.dswa.cache.json
+C:\Users\dh217276\source\repos\Public Sapient Assement\PharmacyApp\obj\Release\scopedcss\bundle\PharmacyApp.styles.css
+C:\Users\dh217276\source\repos\Public Sapient Assement\PharmacyApp\obj\Release\staticwebassets.build.json
+C:\Users\dh217276\source\repos\Public Sapient Assement\PharmacyApp\obj\Release\staticwebassets.build.json.cache
+C:\Users\dh217276\source\repos\Public Sapient Assement\PharmacyApp\obj\Release\staticwebassets.development.json
+C:\Users\dh217276\source\repos\Public Sapient Assement\PharmacyApp\obj\Release\staticwebassets.build.endpoints.json
+C:\Users\dh217276\source\repos\Public Sapient Assement\PharmacyApp\obj\Release\Pharmacy.6E35CECA.Up2Date
+C:\Users\dh217276\source\repos\Public Sapient Assement\PharmacyApp\obj\Release\PharmacyApp.dll
+C:\Users\dh217276\source\repos\Public Sapient Assement\PharmacyApp\obj\Release\refint\PharmacyApp.dll
+C:\Users\dh217276\source\repos\Public Sapient Assement\PharmacyApp\obj\Release\PharmacyApp.pdb
+C:\Users\dh217276\source\repos\Public Sapient Assement\PharmacyApp\obj\Release\PharmacyApp.genruntimeconfig.cache
+C:\Users\dh217276\source\repos\Public Sapient Assement\PharmacyApp\obj\Release\ref\PharmacyApp.dll
+C:\Users\dh217276\source\repos\Public Sapient Assement\PharmacyApp\obj\Release\compressed\tioxd7nysv-4hfh10foxf.gz

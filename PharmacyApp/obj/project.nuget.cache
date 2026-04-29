@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "0KKmGK5AC4I=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\dh217276\\source\\repos\\Public Sapient Assement\\PharmacyApp\\PharmacyApp.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\dh217276\\.nuget\\packages\\microsoft.aspnetcore.openapi\\9.0.15\\microsoft.aspnetcore.openapi.9.0.15.nupkg.sha512",
+    "C:\\Users\\dh217276\\.nuget\\packages\\microsoft.openapi\\1.6.17\\microsoft.openapi.1.6.17.nupkg.sha512"
+  ],
+  "logs": []
+}
